@@ -1507,6 +1507,24 @@ Content-Type: application/json
 }
 ```
 
+### OpenAI Realtime
+
+Add an OpenAI API-key connection under **Providers** and create a 9Router API key
+under **Endpoint**. The Realtime routes always require the 9Router key. For a
+restricted key, allow the exact model as `openai/gpt-realtime-2.1` (or use the
+same prefix with your chosen Realtime model).
+
+- **WebSocket:** connect to `ws://localhost:20128/v1/realtime?model=gpt-realtime-2.1`
+  with `Authorization: Bearer <9Router key>`. Browser WebSocket clients can use
+  the `realtime` and `openai-insecure-api-key.<9Router key>` subprotocols.
+  Run 9Router through its custom server (packaged CLI, Docker, or `npm run start`).
+  HTTPS reverse proxies must forward WebSocket upgrades.
+- **WebRTC:** from your application backend, send `POST /v1/realtime/calls`
+  with the same Bearer header and multipart form fields `sdp` and `session`.
+  The `session` field is JSON, for example
+  `{"type":"realtime","model":"gpt-realtime-2.1"}`. Return the SDP answer to
+  your client. This keeps both API keys on the backend.
+
 ### List Models
 
 ```bash

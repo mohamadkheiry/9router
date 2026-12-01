@@ -285,6 +285,10 @@ function resolveConnectionProxyUrl(targetUrl, proxyOptions) {
   return normalizeProxyUrl(proxyUrlRaw);
 }
 
+export function resolveOutboundProxyUrl(targetUrl, proxyOptions) {
+  return resolveConnectionProxyUrl(targetUrl, proxyOptions) || normalizeProxyUrl(getEnvProxyUrl(targetUrl));
+}
+
 // ISP DPI (VN → api.anthropic.com) RSTs Node's default TLS ClientHello curve
 // list; a single curve rewrites the fingerprint enough to pass. Empirically:
 // default agent = ECONNRESET 100%, X25519 = through 100%.
@@ -498,9 +502,7 @@ export async function proxyAwareFetch(url, options = {}, proxyOptions = null) {
     return await rawFetch(vercelRelayUrl, { ...options, headers: relayHeaders });
   }
 
-  const connectionProxyUrl = resolveConnectionProxyUrl(targetUrl, proxyOptions);
-  const envProxyUrl = connectionProxyUrl ? null : normalizeProxyUrl(getEnvProxyUrl(targetUrl));
-  const proxyUrl = connectionProxyUrl || envProxyUrl;
+  const proxyUrl = resolveOutboundProxyUrl(targetUrl, proxyOptions);
   const forceFreshSocket = proxyOptions?.forceFreshSocket === true || options?.forceFreshSocket === true;
 
   // Protocol adapters that own their transport (wreq-js TLS impersonation)

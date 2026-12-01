@@ -36,7 +36,18 @@ const nextConfig = {
   outputFileTracingIncludes: {
     // serverExternalPackages keeps undici external; dynamic import("undici")
     // alone doesn't pull it into the trace, so force-ship the real package.
-    "*": ["./node_modules/undici/**/*"]
+    "*": ["./node_modules/undici/**/*"],
+    "/api/v1/realtime/socket": [
+      "./node_modules/ws/**/*",
+      "./node_modules/https-proxy-agent/**/*",
+      "./node_modules/socks-proxy-agent/**/*",
+      "./node_modules/agent-base/**/*",
+      "./node_modules/debug/**/*",
+      "./node_modules/ms/**/*",
+      "./node_modules/socks/**/*",
+      "./node_modules/smart-buffer/**/*",
+      "./node_modules/ip-address/**/*",
+    ],
   },
   outputFileTracingExcludes: {
     "*": ["./gitbook/**/*"]

@@ -241,15 +241,10 @@ function buildCliPackage() {
   }
   console.log("✅ Copied standalone build\n");
 
-  // Step 3a: Copy custom server (injects real socket IP, strips spoofable XFF).
-  const customServerSrc = path.join(appDir, "custom-server.js");
-  if (fs.existsSync(customServerSrc)) {
-    fs.copyFileSync(customServerSrc, path.join(cliAppDir, "custom-server.js"));
-    console.log("✅ Copied custom-server.js\n");
-  } else {
-    console.error("❌ custom-server.js not found — without it no request can be proven local,");
-    console.error("   so the packaged CLI would demand an API key for its own dashboard and /v1.");
-    process.exit(1);
+  // Step 3a: Copy the server wrapper and its WebSocket handler.
+  for (const serverFile of ["custom-server.js", "realtime-websocket.cjs"]) {
+    fs.copyFileSync(path.join(appDir, serverFile), path.join(cliAppDir, serverFile));
+    console.log(`✅ Copied ${serverFile}`);
   }
 
   // Step 3b: DeepSeek PoW worker + its hash dependency (runtime-loaded, not traced).

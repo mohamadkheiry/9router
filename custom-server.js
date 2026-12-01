@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 const { pathToFileURL } = require("url");
+const { createRealtimeUpgradeHandler } = require("./realtime-websocket.cjs");
 
 const origCreate = http.createServer.bind(http);
 
@@ -12,6 +13,9 @@ const origCreate = http.createServer.bind(http);
 // so the request-detail header sanitizer redacts it too.
 const PEER_TOKEN = crypto.randomBytes(24).toString("hex");
 process.env.NINEROUTER_PEER_TOKEN = PEER_TOKEN;
+const REALTIME_TOKEN = crypto.randomBytes(24).toString("hex");
+process.env.NINEROUTER_REALTIME_TOKEN = REALTIME_TOKEN;
+const handleRealtimeUpgrade = createRealtimeUpgradeHandler(REALTIME_TOKEN);
 
 let backgroundRefreshStarted = false;
 
@@ -80,7 +84,9 @@ http.createServer = (...args) => {
   // JBR 25 sends h2c upgrades that the HTTP/1.1 server would otherwise close.
   server.emit = function (event, ...eventArgs) {
     const [req, socket, head] = eventArgs;
-    if (event !== "upgrade" || String(req.headers.upgrade || "").toLowerCase() !== "h2c") {
+    if (event !== "upgrade") return origEmit.call(this, event, ...eventArgs);
+    if (handleRealtimeUpgrade(req, socket, head)) return true;
+    if (String(req.headers.upgrade || "").toLowerCase() !== "h2c") {
       return origEmit.call(this, event, ...eventArgs);
     }
 

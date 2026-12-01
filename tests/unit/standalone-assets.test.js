@@ -38,14 +38,17 @@ describe("standalone build assets", () => {
   });
 
   // Without the wrapper beside server.js nothing can prove a request is local.
-  it("copies the request-sanitizing server wrapper into the standalone output", () => {
+  it("copies the server wrapper and its WebSocket handler into the standalone output", () => {
     const projectRoot = createBuildFixture(".next");
     writeFileSync(join(projectRoot, "custom-server.js"), "wrapper");
+    writeFileSync(join(projectRoot, "realtime-websocket.cjs"), "websocket handler");
 
     copyStandaloneAssets({ projectRoot, distDir: ".next" });
 
     expect(readFileSync(join(projectRoot, ".next", "standalone", "custom-server.js"), "utf8"))
       .toBe("wrapper");
+    expect(readFileSync(join(projectRoot, ".next", "standalone", "realtime-websocket.cjs"), "utf8"))
+      .toBe("websocket handler");
   });
 
   it("does not modify workspace-traced CLI builds", () => {

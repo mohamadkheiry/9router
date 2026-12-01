@@ -30,12 +30,14 @@ export function copyStandaloneAssets({ projectRoot = process.cwd(), distDir = pr
     console.log(`[standalone-assets] Copied public assets to ${publicDestination}`);
   }
 
-  // Without it beside server.js the standalone build serves requests unsanitized.
-  const serverWrapperSource = resolve(projectRoot, "custom-server.js");
-  const serverWrapperDestination = resolve(standaloneDir, "custom-server.js");
-  if (existsSync(serverWrapperSource)) {
-    cpSync(serverWrapperSource, serverWrapperDestination, { force: true });
-    console.log(`[standalone-assets] Copied custom-server.js to ${serverWrapperDestination}`);
+  // The wrapper stamps peer headers and handles dedicated WebSocket upgrades.
+  if (existsSync(resolve(projectRoot, "custom-server.js"))) {
+    for (const serverFile of ["custom-server.js", "realtime-websocket.cjs"]) {
+      const source = resolve(projectRoot, serverFile);
+      const destination = resolve(standaloneDir, serverFile);
+      cpSync(source, destination, { force: true });
+      console.log(`[standalone-assets] Copied ${serverFile} to ${destination}`);
+    }
   }
 }
 
