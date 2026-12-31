@@ -137,6 +137,23 @@
       "status": "done",
       "date": "2026-12-31",
       "note": "vitest-master.json regenerated on detached 42a5751f: total=5756 failed=68 (new known-failure baseline)"
+    },
+    "agnes-3.1-pro": {
+      "status": "pr_opened",
+      "pr": 6403,
+      "branch": "feat/agnes-chat-model-seeds",
+      "date": "2027-01-01",
+      "note": "Agnes chat seeds extended: agnes-2.5-pro-theta / agnes-3.0-pro (GA) / agnes-3.1-flash / agnes-3.1-pro (limited rollout) verified from wiki.agnes-ai.com docs; agnes-sys1-1.0 excluded (dedicated POST /v1/systemone endpoint, not /chat/completions); gate 5757/68 = 0 new failures"
+    },
+    "6392": {
+      "status": "skipped_incident_report",
+      "date": "2027-01-01",
+      "note": "Settings/keys wiped on two servers + dashboard password changed + unknown paused keys = likely account compromise on the reporter's servers; asks for audit log + confirm-before-destructive-change + restore feature — feature-sized, not reproducible from code"
+    },
+    "hf-scan-2027-01-01": {
+      "status": "nothing_verified",
+      "date": "2027-01-01",
+      "note": "No new router-served HF image models found; newest fal-ai candidates (flux-3-image-klein-comfy, Ideogram-4.6-dev-Comfy) are ComfyUI packages, not Inference Providers router JSON — do not add without verified modelMap"
     }
   },
   "rules": {
