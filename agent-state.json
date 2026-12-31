@@ -1,15 +1,143 @@
 {
   "attempted": {
-    "6372": {"status": "pr_opened", "pr": 6377, "branch": "fix/quota-tracker-responsive-layout", "date": "2026-12-30", "note": "Quota Tracker responsive layout; className-only change"},
-    "6370": {"status": "pr_opened", "pr": 6378, "branch": "feat/mistral-vibe-cli-tool", "date": "2026-12-30", "note": "Mistral Vibe Code CLI integration (dashboard card + route + 9router connect tool)"},
-    "mistral-medium-3.5-128b": {"status": "skipped_unverified", "date": "2026-12-30", "note": "watcher candidate; not confirmed in Mistral docs — re-check before adding"},
-    "qwen-audio-4-asr": {"status": "pr_opened", "pr": 6383, "branch": "feat/dashscope-stt-qwen-audio-4", "date": "2026-12-31", "note": "New stt-only DashScope provider + qwen-asr format in sttCore; verified against Alibaba HTTP API docs (release 2026-12-30)"},
-    "qwen-audio-4-asr-streaming": {"status": "skipped_needs_ws_lane", "date": "2026-12-31", "note": "WebSocket duplex (wss://…/api-ws/v1/inference) — needs a WS client lane in sttCore, not a per-request transcribe"},
-    "qwen-audio-4-live": {"status": "skipped_needs_ws_lane", "date": "2026-12-31", "note": "Full-duplex realtime service; out of scope for a small PR"},
-    "qwen-audio-4-tts": {"status": "skipped_unverified", "date": "2026-12-31", "note": "TTS HTTP contract not yet verified from docs — fetch the qwen-audio-4-tts call doc before wiring a ttsProviders lane"},
-    "6388": {"status": "pr_opened", "pr": 6394, "branch": "fix/assemblyai-raw-authorization", "date": "2026-12-31", "note": "AssemblyAI STT 401: raw-key authorization authHeader honored in sttCore buildAuthHeaders + validate route (probeWeb/probeMedia) + testUtils connection test; live-verified against api.assemblyai.com (v1/account is 404, GET v2/transcript discriminates 401/200)"},
-    "6389": {"status": "pr_opened", "pr": 6395, "branch": "fix/upstream-namespace-model-ids", "date": "2026-12-31", "note": "Alias-stripping removed upstream namespace for nvidia/, fal-ai/, poolside/ catalog ids: keepFullCatalogModelId helper in open-sse/services/model.js applied in getModelInfoCore + resolveModelAliasFromMap + src getModelInfo; parseModel contract unchanged; also fixes embeddings input_type lookup (bare id missed the catalog)"},
-    "hourly-run-int-filter": {"status": "fixed", "date": "2026-12-31", "note": "hourly_run.sh crashed on non-numeric agent-state keys (model-family candidates); int() conversion now guarded"}
+    "6372": {
+      "status": "pr_opened",
+      "pr": 6377,
+      "branch": "fix/quota-tracker-responsive-layout",
+      "date": "2026-12-30",
+      "note": "Quota Tracker responsive layout; className-only change"
+    },
+    "6370": {
+      "status": "pr_opened",
+      "pr": 6378,
+      "branch": "feat/mistral-vibe-cli-tool",
+      "date": "2026-12-30",
+      "note": "Mistral Vibe Code CLI integration (dashboard card + route + 9router connect tool)"
+    },
+    "mistral-medium-3.5-128b": {
+      "status": "skipped_unverified",
+      "date": "2026-12-30",
+      "note": "watcher candidate; not confirmed in Mistral docs — re-check before adding"
+    },
+    "qwen-audio-4-asr": {
+      "status": "pr_opened",
+      "pr": 6383,
+      "branch": "feat/dashscope-stt-qwen-audio-4",
+      "date": "2026-12-31",
+      "note": "New stt-only DashScope provider + qwen-asr format in sttCore; verified against Alibaba HTTP API docs (release 2026-12-30)"
+    },
+    "qwen-audio-4-asr-streaming": {
+      "status": "skipped_needs_ws_lane",
+      "date": "2026-12-31",
+      "note": "WebSocket duplex (wss://…/api-ws/v1/inference) — needs a WS client lane in sttCore, not a per-request transcribe"
+    },
+    "qwen-audio-4-live": {
+      "status": "skipped_needs_ws_lane",
+      "date": "2026-12-31",
+      "note": "Full-duplex realtime service; out of scope for a small PR"
+    },
+    "qwen-audio-4-tts": {
+      "status": "skipped_unverified",
+      "date": "2026-12-31",
+      "note": "TTS HTTP contract not yet verified from docs — fetch the qwen-audio-4-tts call doc before wiring a ttsProviders lane"
+    },
+    "6388": {
+      "status": "pr_opened",
+      "pr": 6394,
+      "branch": "fix/assemblyai-raw-authorization",
+      "date": "2026-12-31",
+      "note": "AssemblyAI STT 401: raw-key authorization authHeader honored in sttCore buildAuthHeaders + validate route (probeWeb/probeMedia) + testUtils connection test; live-verified against api.assemblyai.com (v1/account is 404, GET v2/transcript discriminates 401/200)"
+    },
+    "6389": {
+      "status": "pr_opened",
+      "pr": 6395,
+      "branch": "fix/upstream-namespace-model-ids",
+      "date": "2026-12-31",
+      "note": "Alias-stripping removed upstream namespace for nvidia/, fal-ai/, poolside/ catalog ids: keepFullCatalogModelId helper in open-sse/services/model.js applied in getModelInfoCore + resolveModelAliasFromMap + src getModelInfo; parseModel contract unchanged; also fixes embeddings input_type lookup (bare id missed the catalog)"
+    },
+    "hourly-run-int-filter": {
+      "status": "fixed",
+      "date": "2026-12-31",
+      "note": "hourly_run.sh crashed on non-numeric agent-state keys (model-family candidates); int() conversion now guarded"
+    },
+    "6378": {
+      "status": "pr_closed_superseded",
+      "pr": 6378,
+      "date": "2026-12-31",
+      "note": "Closed: upstream shipped native Mistral Vibe CLI (+ Aider/Goose/Cursor Agent CLI/Zed) in 76e2c554 v0.6.13; branch deleted on fork"
+    },
+    "6383": {
+      "status": "pr_opened_rebased",
+      "pr": 6383,
+      "branch": "feat/dashscope-stt-qwen-audio-4",
+      "date": "2026-12-31",
+      "note": "Rebased onto 42a5751f (v0.6.13): dashscope import renumbered p163; gate 5766/68 = 0 new failures; force-pushed"
+    },
+    "6274": {
+      "status": "rebased_pushed",
+      "pr": 6274,
+      "branch": "fix/inline-image-references",
+      "date": "2026-12-31",
+      "note": "Rebased onto 42a5751f: kept upstream resolveImageModel (8f6548b7), moved helpers stay in geminiReferences.js; gate 5771/68 = 0 new; pushed 6832bb62"
+    },
+    "6273": {
+      "status": "rebased_pushed",
+      "pr": 6273,
+      "branch": "fix/chatgpt-registration-isolation",
+      "date": "2026-12-31",
+      "note": "Rebased onto 42a5751f: kept both UNKNOWN_PROVIDER 404 + CHATGPT_REGISTRATION 400 mappings and reconnect/oauthMeta authorize params; gate 5764/68 = 0 new; pushed f6efa224"
+    },
+    "6006": {
+      "status": "merge_refreshed_pushed",
+      "pr": 6006,
+      "branch": "codex/realtime-websocket-gateway",
+      "date": "2026-12-31",
+      "note": "Merge (not rebase — branch carries snapshot history): custom-server.js keeps upstream sanitizeRequest on upgrades + realtimeUpgrade websocket delegation; gate 5803/68 = 0 new; pushed 03e4892a"
+    },
+    "6390": {
+      "status": "pr_opened",
+      "pr": 6399,
+      "branch": "fix/edgeone-models-404-validation",
+      "date": "2026-12-31",
+      "note": "EdgeOne AI gateway has no GET /models (404): scoped one-token chat-probe fallback (@makers/deepseek-flash) in validate route + testUtils via new open-sse/services/edgeone.js; 11 unit tests; gate 5761/68 = 0 new"
+    },
+    "kiro-claude-fable-5.2": {
+      "status": "pr_opened",
+      "pr": 6400,
+      "branch": "feat/kiro-claude-fable",
+      "date": "2026-12-31",
+      "note": "Verified on kiro.dev docs (Active, 1M ctx, 6x credits, enterprise-gated, US-only, no Thinking/Agentic variants): registry entries claude-fable-5.2/5.1 + normalizeKiroUpstreamModelId 5.1/5.2 branches; gate 5759/68 = 0 new"
+    },
+    "gpt-62-astra": {
+      "status": "skipped_already_in_pr",
+      "date": "2026-12-31",
+      "note": "Watcher false positive: already in open PR #6318 (feat/kiro-new-models)"
+    },
+    "6387": {
+      "status": "skipped_fixed_upstream",
+      "date": "2026-12-31",
+      "note": "Voyage embeddings fixed upstream in 22f9967 (feat(embeddings): support Voyage 4 + retrieval params) + voyage-ai.js registry; reporter was on 0.6.5"
+    },
+    "6379": {
+      "status": "skipped_upstream_hardening",
+      "date": "2026-12-31",
+      "note": "Covered by upstream security commits d7537338/9269895e/fc6e021c + tests/unit/security-6348-6379.test.js"
+    },
+    "6396": {
+      "status": "skipped_upstream_hardening",
+      "date": "2026-12-31",
+      "note": "Forensic x-9r-cli-token write-up; upstream actively hardening auth this cycle (4 security commits) — too broad for a small PR, monitor"
+    },
+    "6397": {
+      "status": "skipped_env_specific",
+      "date": "2026-12-31",
+      "note": "Antigravity 403 on Google Family-plan Gmail: account/environment-specific, not reproducible from code; related surfacing already in PR #6310"
+    },
+    "baseline-regen": {
+      "status": "done",
+      "date": "2026-12-31",
+      "note": "vitest-master.json regenerated on detached 42a5751f: total=5756 failed=68 (new known-failure baseline)"
+    }
   },
   "rules": {
     "max_new_prs_per_run": 2,
