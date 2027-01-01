@@ -154,6 +154,18 @@
       "status": "nothing_verified",
       "date": "2027-01-01",
       "note": "No new router-served HF image models found; newest fal-ai candidates (flux-3-image-klein-comfy, Ideogram-4.6-dev-Comfy) are ComfyUI packages, not Inference Providers router JSON — do not add without verified modelMap"
+    },
+    "hf-flux3-image-klein": {
+      "status": "pr_opened",
+      "pr": 6406,
+      "branch": "feat/hf-flux3-image-klein",
+      "date": "2027-01-01",
+      "note": "HF API worked this run (200, not 429): black-forest-labs/flux-3-image-klein live on fal-ai (providerId blackforestlabs/flux-3/klein/edit-image, task image-to-image); registry models[] + modelMap + tests extended (42/42 in file); fal schema takes image_urls (adapter default); gate 5757/68 = 0 new failures"
+    },
+    "baseline-persistence": {
+      "status": "learned",
+      "date": "2027-01-01",
+      "note": "scripts/vitest-master.json (large file) does NOT survive sandbox recycles even though agent-state.json does — regenerate on detached upstream/master when stale (expected 5756/68 for 42a5751f) AND push it to the fork automation branch at end of run; restore from there when stale"
     }
   },
   "rules": {
